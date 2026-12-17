@@ -3,7 +3,7 @@ import { requireAuth } from "@/modules/auth/actions";
 import { UserButton } from "@/modules/auth/components/user-button";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import Link from "next/link";
-export const instant = false;
+
 export default async function DashboardLayout({
   children,
 }: {
