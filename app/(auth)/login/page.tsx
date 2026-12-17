@@ -1,7 +1,6 @@
 import { Logo } from "@/components/logo";
 import { requireUnauth } from "@/modules/auth/actions";
 import { SignInForm } from "@/modules/auth/components/sign-in-form";
-
 import {
   Card,
   CardContent,
