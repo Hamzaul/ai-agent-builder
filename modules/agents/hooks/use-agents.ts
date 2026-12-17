@@ -2,16 +2,21 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-
 import {
   createBlankAgent,
   createFromTemplate,
   deleteAgent,
   fetchAgent,
   listAgents,
-  updateAgent,
+  saveAgent,
+  type SaveAgentInput,
 } from "@/modules/agents/actions";
 import { agentKeys } from "@/modules/agents/lib/query-keys";
+import { toast } from "@/components/ui/toast";
+
+function showError(title: string) {
+  return (error: Error) => toast.add({ title, description: error.message, type: "error" });
+}
 
 export function useAgents() {
   return useQuery({
@@ -37,6 +42,7 @@ export function useCreateBlankAgent() {
       queryClient.invalidateQueries({ queryKey: agentKeys.list() });
       router.push(`/agents/${agent.id}/builder`);
     },
+    onError: showError("Could not create agent"),
   });
 }
 
@@ -50,6 +56,7 @@ export function useCreateFromTemplate() {
       queryClient.invalidateQueries({ queryKey: agentKeys.list() });
       router.push(`/agents/${agent.id}/builder`);
     },
+    onError: showError("Could not create agent"),
   });
 }
 
@@ -60,20 +67,9 @@ export function useDeleteAgent() {
     mutationFn: deleteAgent,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: agentKeys.list() });
+      toast.add({ title: "Agent deleted", type: "success" });
     },
-  });
-}
-
-export function useUpdateAgent(agentId: string) {
-const queryClient = useQueryClient();
-
-return useMutation({
-  mutationFn: (data: { name ?: string; description ?: string; instructions ?: string }) =>
-    updateAgent (agentId, data),
-  onSuccess: ()=> {
-    queryClient.invalidateQueries({ queryKey: agentKeys.detail(agentId) });
-    queryClient.invalidateQueries({ queryKey: agentKeys. list() });
-  },
+    onError: showError("Could not delete agent"),
   });
 }
 
@@ -81,15 +77,10 @@ export function useSaveAgent(agentId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: { name?: string; description?: string; instructions?: string }) =>
-      updateAgent(agentId, data),
+    mutationFn: (data: SaveAgentInput) => saveAgent(agentId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: agentKeys.detail(agentId) });
       queryClient.invalidateQueries({ queryKey: agentKeys.list() });
     },
   });
 }
-
-
-
-

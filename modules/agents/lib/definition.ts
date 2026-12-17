@@ -1,3 +1,9 @@
+export type GithubConfig = {
+  owner: string;
+  repo: string;
+  defaultPrNumber: string;
+};
+
 export type AgentDefinition = {
   schemaVersion: 1;
   instructions: string;
