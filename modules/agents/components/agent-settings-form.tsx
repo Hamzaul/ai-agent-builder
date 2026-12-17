@@ -1,6 +1,6 @@
 "use client";
 
-import { useUpdateAgent } from "@/modules/agents/hooks/use-agents";
+import { useSaveAgent } from "@/modules/agents/hooks/use-agents";
 import type { AgentDefinition } from "@/modules/agents/lib/definition";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,14 +16,14 @@ export function AgentSettingsForm({
   agent,
   definition,
 }: AgentSettingsFormProps) {
-  const updateAgent = useUpdateAgent(agent.id);
+  const saveAgent = useSaveAgent(agent.id);
 
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
-        updateAgent.mutate({
+        saveAgent.mutate({
           name: formData.get("name") as string,
           description: formData.get("description") as string,
           instructions: formData.get("instructions") as string,
@@ -62,11 +62,11 @@ export function AgentSettingsForm({
         />
       </div>
 
-      <Button type="submit" disabled={updateAgent.isPending}>
-        {updateAgent.isPending ? "Saving..." : "Save"}
+      <Button type="submit" disabled={saveAgent.isPending}>
+        {saveAgent.isPending ? "Saving..." : "Save"}
       </Button>
 
-      {updateAgent.isSuccess && (
+      {saveAgent.isSuccess && (
         <p className="text-muted-foreground text-xs">Saved!</p>
       )}
     </form>
