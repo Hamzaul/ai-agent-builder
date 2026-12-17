@@ -1,5 +1,5 @@
 import { BuilderPageContent } from "@/modules/agents/components/builder-page-content";
-export const instant = false;
+
 export default async function BuilderPage({
   params,
 }: {
